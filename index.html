@@ -1237,8 +1237,8 @@
         target="_blank"
         rel="noopener noreferrer"
         aria-disabled="true"
-        aria-label="Claim and launch site for $499.99 (requires Stripe payment link)">
-        Claim &amp; Launch Site – $499.99 →
+        aria-label="Claim and launch site for $499">
+        Claim &amp; Launch Site – $499 →
       </a>
 
     </div>
@@ -1254,40 +1254,41 @@
 
   <script>
     /*
-      OWNER CONFIGURATION
+      HOT SLICES PIZZA — OWNER CHECKOUT CONFIGURATION
 
-      Paste the actual Stripe Payment Link below.
-      Example format:
-      https://buy.stripe.com/your_actual_payment_link
+      Setup payment:   $499 one-time
+      Monthly service: $249.99/month
+      Deposit:         $249.99
 
-      The checkout CTA remains inactive until a real
-      payment link is configured.
+      The deposit is kept as a separate payment link. Its relationship
+      to the setup fee must be agreed with the customer before use.
     */
-
-    const STRIPE_PAYMENT_LINK = "";
+    const STRIPE_SETUP_LINK = "https://buy.stripe.com/bJe00b8aW1KG2ZK1RB24004";
+    const STRIPE_MONTHLY_LINK = "https://buy.stripe.com/7sY5kv62Oahc1VG9k324007";
+    const STRIPE_DEPOSIT_LINK = "https://buy.stripe.com/8x27sDdvgexseIsdAj24005";
 
     const checkout = document.getElementById("ownerCheckout");
 
     function isValidStripeLink(url) {
-      if (!url || !url.startsWith("https://buy.stripe.com/")) return false;
-      const slug = url.slice("https://buy.stripe.com/".length).trim();
-      return slug.length > 0 && !slug.includes("your_actual_payment_link");
+      return typeof url === "string" &&
+        url.startsWith("https://buy.stripe.com/") &&
+        url.slice("https://buy.stripe.com/".length).trim().length > 0;
     }
 
-    if (isValidStripeLink(STRIPE_PAYMENT_LINK)) {
-      checkout.href = STRIPE_PAYMENT_LINK.trim();
+    // The main preview-bar CTA goes to the $499 one-time setup checkout.
+    if (isValidStripeLink(STRIPE_SETUP_LINK)) {
+      checkout.href = STRIPE_SETUP_LINK;
       checkout.classList.remove("disabled");
       checkout.removeAttribute("aria-disabled");
     } else {
-      checkout.setAttribute("href", "#");
+      checkout.href = "#";
       checkout.classList.add("disabled");
       checkout.setAttribute("aria-disabled", "true");
     }
 
     checkout.addEventListener("click", function(event) {
-      if (checkout.getAttribute("aria-disabled") === "true" || !isValidStripeLink(checkout.href)) {
+      if (checkout.getAttribute("aria-disabled") === "true") {
         event.preventDefault();
-        alert("Configure a valid https://buy.stripe.com/... payment link before sharing this checkout.");
       }
     });
 
