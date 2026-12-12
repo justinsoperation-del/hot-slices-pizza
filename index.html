@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Hot Slices Pizza | Uptown New York City</title>
+
+  <meta name="description" content="Hot Slices Pizza on St. Nicholas Avenue in New York City. Stop by for fresh pizza, specialty pies, wings and more. Call (917) 965-2109.">
+
+  <meta name="theme-color" content="#171614">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --cream: #F7F3EB;
+      --black: #171614;
+      --orange: #C83E2B;
+      --gold: #F4A925;
+      --muted: #777168;
+      --white: #fff;
+      --border: #e6dfd3;
+      --heading: "Oswald", sans-serif;
+      --body: "Inter", sans-serif;
+      --max-width: 1180px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--black);
+      font-family: var(--body);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+
+    .container {
+      width: min(var(--max-width), calc(100% - 48px));
+      margin: auto;
+    }
+
+    .announcement {
+      background: var(--orange);
+      color: white;
+      padding: 10px 20px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+
+    .announcement-inner {
+      max-width: var(--max-width);
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      align-items: center;
+    }
+
+    .announcement a {
+      border-bottom: 1px solid rgba(255,255,255,.6);
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(247,243,235,.96);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: var(--max-width);
+      margin: auto;
+      padding: 15px 24px;
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      background: var(--orange);
+      color: white;
+      width: 45px;
+      height: 45px;
+      display: grid;
+      place-items: center;
+      font-family: var(--heading);
+      font-size: 24px;
+      transform: rotate(-3deg);
+    }
+
+    .brand-name {
+      font-family: var(--heading);
+      font-size: 24px;
+      line-height: 1;
+      text-transform: uppercase;
+      letter-spacing: -.02em;
+    }
+
+    .brand-tagline {
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      margin-top: 5px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .nav-links a:not(.nav-cta):hover {
+      color: var(--orange);
+    }
+
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      min-height: 50px;
+      padding: 0 24px;
+      background: var(--orange);
+      color: white;
+      font-weight: 800;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      border: 2px solid var(--orange);
+      transition: .2s ease;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: #a92f20;
+      border-color: #a92f20;
+      transform: translateY(-2px);
+    }
+
+    .btn-dark {
+      background: var(--black);
+      border-color: var(--black);
+    }
+
+    .btn-dark:hover {
+      background: #35312c;
+      border-color: #35312c;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: rgba(255,255,255,.55);
+      color: white;
+    }
+
+    .btn-outline:hover {
+      background: white;
+      color: var(--black);
+      border-color: white;
+    }
+
+    .hero {
+      background: var(--black);
+      color: white;
+      position: relative;
+      overflow: hidden;
+      padding: 100px 0 95px;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      background: var(--orange);
+      opacity: .12;
+      right: -160px;
+      top: -180px;
+      filter: blur(2px);
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: 65px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 23px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 2px;
+      background: var(--gold);
+    }
+
+    h1, h2, h3 {
+      font-family: var(--heading);
+      text-transform: uppercase;
+      line-height: .98;
+      font-weight: 700;
+    }
+
+    .hero h1 {
+      font-size: clamp(65px, 8vw, 106px);
+      letter-spacing: -.025em;
+      margin-bottom: 26px;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+      display: block;
+    }
+
+    .hero-copy {
+      max-width: 490px;
+      font-size: 16px;
+      line-height: 1.8;
+      color: #c6c0b7;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-details {
+      margin-top: 34px;
+      padding-top: 24px;
+      border-top: 1px solid #3c3934;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 25px;
+      color: #d0cbc3;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .hero-details span {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-details svg {
+      width: 16px;
+      height: 16px;
+      color: var(--gold);
+    }
+
+    .hero-image-wrap {
+      position: relative;
+    }
+
+    .hero-image {
+      min-height: 480px;
+      width: 100%;
+      background:
+        linear-gradient(0deg, rgba(0,0,0,.2), transparent 45%),
+        url("https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1200&q=85") center/cover;
+      border: 9px solid #292621;
+      box-shadow: 20px 20px 0 var(--orange);
+    }
+
+    .image-label {
+      position: absolute;
+      bottom: 27px;
+      left: -25px;
+      background: var(--gold);
+      color: var(--black);
+      padding: 15px 22px;
+      font-family: var(--heading);
+      font-size: 22px;
+      text-transform: uppercase;
+      transform: rotate(-3deg);
+    }
+
+    .section {
+      padding: 100px 0;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 30px;
+      margin-bottom: 45px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(44px, 6vw, 68px);
+      max-width: 650px;
+    }
+
+    .section-heading p {
+      max-width: 330px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .menu-section {
+      background: var(--cream);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0 45px;
+    }
+
+    .menu-item {
+      padding: 24px 0;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 18px;
+    }
+
+    .menu-item h3 {
+      font-family: var(--body);
+      text-transform: none;
+      font-size: 16px;
+      line-height: 1.4;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .menu-item p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+      max-width: 340px;
+    }
+
+    .price {
+      font-family: var(--heading);
+      font-size: 24px;
+      color: var(--orange);
+      white-space: nowrap;
+    }
+
+    .highlights {
+      background: #eee8dc;
+      padding: 75px 0;
+    }
+
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .highlight-card {
+      padding: 25px 20px;
+      border-left: 2px solid var(--orange);
+    }
+
+    .highlight-card svg {
+      width: 30px;
+      height: 30px;
+      stroke: var(--orange);
+      margin-bottom: 20px;
+    }
+
+    .highlight-card h3 {
+      font-size: 21px;
+      margin-bottom: 10px;
+    }
+
+    .highlight-card p {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .callout {
+      background: var(--orange);
+      color: white;
+      padding: 65px 0;
+    }
+
+    .callout-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 35px;
+    }
+
+    .callout h2 {
+      font-size: clamp(38px, 5vw, 62px);
+      max-width: 700px;
+    }
+
+    .callout p {
+      margin-top: 12px;
+      font-size: 13px;
+      color: rgba(255,255,255,.85);
+    }
+
+    .callout .btn {
+      background: white;
+      color: var(--orange);
+      border-color: white;
+      flex-shrink: 0;
+    }
+
+    .callout .btn:hover {
+      background: var(--black);
+      color: white;
+      border-color: var(--black);
+    }
+
+    .location-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+    }
+
+    .location-copy h2 {
+      font-size: clamp(48px, 6vw, 75px);
+      margin-bottom: 22px;
+    }
+
+    .location-copy p {
+      max-width: 420px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.9;
+      margin-bottom: 28px;
+    }
+
+    .location-card {
+      background: var(--black);
+      color: white;
+      padding: 42px;
+    }
+
+    .location-card h3 {
+      font-size: 30px;
+      color: var(--gold);
+      margin-bottom: 28px;
+    }
+
+    .info-row {
+      padding: 17px 0;
+      border-bottom: 1px solid #38352f;
+    }
+
+    .info-label {
+      color: #a49d91;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .info-value {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .location-card .btn {
+      margin-top: 28px;
+      width: 100%;
+    }
+
+    .footer {
+      background: #100f0e;
+      color: white;
+      padding: 40px 0 35px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .footer p {
+      color: #9d978d;
+      font-size: 11px;
+      margin-top: 8px;
+    }
+
+    .footer-right {
+      text-align: right;
+      font-size: 11px;
+      color: #9d978d;
+    }
+
+    /* OWNER CHECKOUT BAR */
+
+    .owner-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      z-index: 999;
+      background: #171614;
+      color: white;
+      border-top: 2px solid var(--gold);
+      padding: 13px 25px;
+      box-shadow: 0 -8px 30px rgba(0,0,0,.18);
+    }
+
+    .owner-inner {
+      max-width: 1250px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding-right: 35px;
+    }
+
+    .owner-copy {
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.6;
+    }
+
+    .owner-copy strong {
+      color: var(--gold);
+    }
+
+    .owner-cta {
+      background: var(--gold);
+      color: var(--black);
+      padding: 14px 20px;
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: .2s;
+    }
+
+    .owner-cta:hover {
+      background: white;
+      transform: translateY(-2px);
+    }
+
+    .owner-cta.disabled {
+      opacity: .65;
+      cursor: not-allowed;
+    }
+
+    .owner-close {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 0;
+      background: transparent;
+      color: white;
+      font-size: 23px;
+      cursor: pointer;
+      padding: 5px;
+    }
+
+    .mobile-call {
+      display: none;
+    }
+
+    @media(max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 35px;
+      }
+
+      .hero h1 {
+        font-size: 72px;
+      }
+
+      .hero-image {
+        min-height: 400px;
+      }
+
+      .highlights-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .location-grid {
+        gap: 35px;
+      }
+
+      .nav-links {
+        gap: 16px;
+      }
+    }
+
+    @media(max-width: 680px) {
+      .container {
+        width: min(100% - 36px, var(--max-width));
+      }
+
+      .announcement-inner {
+        justify-content: center;
+        font-size: 10px;
+      }
+
+      .announcement-inner span:first-child {
+        display: none;
+      }
+
+      .nav-inner {
+        min-height: 72px;
+        padding: 12px 18px;
+      }
+
+      .brand-name {
+        font-size: 21px;
+      }
+
+      .brand-mark {
+        width: 39px;
+        height: 39px;
+        font-size: 21px;
+      }
+
+      .nav-links {
+        gap: 10px;
+      }
+
+      .nav-links a:not(.nav-cta) {
+        display: none;
+      }
+
+      .nav-cta {
+        padding: 11px 15px;
+        min-height: 42px;
+        font-size: 11px;
+      }
+
+      .hero {
+        padding: 72px 0 65px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 50px;
+      }
+
+      .hero h1 {
+        font-size: clamp(64px, 16vw, 88px);
+      }
+
+      .hero-copy {
+        font-size: 14px;
+      }
+
+      .hero-details {
+        gap: 14px;
+        flex-direction: column;
+      }
+
+      .hero-image {
+        min-height: 330px;
+        box-shadow: 10px 10px 0 var(--orange);
+      }
+
+      .image-label {
+        left: -5px;
+      }
+
+      .section {
+        padding: 72px 0;
+      }
+
+      .section-heading {
+        display: block;
+        margin-bottom: 28px;
+      }
+
+      .section-heading h2 {
+        margin-bottom: 17px;
+      }
+
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .highlights-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .highlight-card {
+        padding: 20px 12px;
+      }
+
+      .highlight-card h3 {
+        font-size: 18px;
+      }
+
+      .callout {
+        padding: 55px 0;
+      }
+
+      .callout-inner {
+        flex-direction: column;
+        align-items: start;
+      }
+
+      .location-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      .location-card {
+        padding: 30px 24px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: start;
+      }
+
+      .footer-right {
+        text-align: left;
+      }
+
+      .owner-bar {
+        padding: 11px 15px;
+      }
+
+      .owner-inner {
+        padding-right: 24px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 9px;
+      }
+
+      .owner-copy {
+        font-size: 10px;
+        text-align: center;
+      }
+
+      .owner-cta {
+        text-align: center;
+        padding: 12px;
+        font-size: 11px;
+      }
+
+      .owner-close {
+        right: 5px;
+        top: 5px;
+        transform: none;
+        font-size: 18px;
+      }
+
+      body {
+        padding-bottom: 105px;
+      }
+
+      .mobile-call {
+        display: flex;
+        position: fixed;
+        bottom: 135px;
+        right: 15px;
+        z-index: 90;
+        width: 55px;
+        height: 55px;
+        border-radius: 50%;
+        background: var(--orange);
+        color: white;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 5px 20px rgba(0,0,0,.25);
+      }
+    }
+
+    @media(prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ANNOUNCEMENT BAR -->
+
+  <div class="announcement">
+    <div class="announcement-inner">
+      <span>Serving Washington Heights, NYC</span>
+      <span>Call us: <a href="tel:+19179652109" aria-label="Call Hot Slices Pizza at 917-965-2109">(917) 965-2109</a></span>
+    </div>
+  </div>
+
+  <!-- NAVIGATION -->
+
+  <header class="navbar">
+    <div class="nav-inner">
+
+      <a class="brand" href="#home" aria-label="Hot Slices Pizza home">
+        <div class="brand-mark">HS</div>
+        <div>
+          <div class="brand-name">Hot Slices Pizza</div>
+          <div class="brand-tagline">Uptown's Neighborhood Pizza Spot</div>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#menu" aria-label="Jump to menu">Menu</a>
+        <a href="#about" aria-label="Jump to about section">About</a>
+        <a href="#location" aria-label="Jump to location and hours">Location</a>
+        <a class="btn nav-cta" href="tel:+19179652109" aria-label="Call Hot Slices Pizza now">Call Now</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+
+        <div>
+          <div class="eyebrow">Washington Heights · New York City</div>
+
+          <h1>
+            GOOD PIZZA.
+            <span>HOT SLICES.</span>
+            ALL DAY.
+          </h1>
+
+          <p class="hero-copy">
+            Your neighborhood pizza stop on St. Nicholas Avenue.
+            Stop in, grab a slice, share a pie, and enjoy the
+            kind of pizza that brings the neighborhood together.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn" href="tel:+19179652109" aria-label="Call Hot Slices Pizza at 917-965-2109">
+              Call (917) 965-2109
+            </a>
+
+            <a class="btn btn-outline" href="#menu" aria-label="Explore the Hot Slices Pizza menu">
+              Explore Our Menu
+            </a>
+          </div>
+
+          <div class="hero-details">
+
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+                <circle cx="12" cy="10" r="2.5"/>
+              </svg>
+              1395 St. Nicholas Avenue, NYC
+            </span>
+
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 6v6l4 2"/>
+              </svg>
+              Open Daily · 10 AM – 11 PM
+            </span>
+
+          </div>
+        </div>
+
+        <div class="hero-image-wrap">
+          <div class="hero-image" role="img" aria-label="Freshly baked pizza with toppings"></div>
+          <div class="image-label">A Slice Above The Rest</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- MENU -->
+
+    <section class="section menu-section" id="menu">
+      <div class="container">
+
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow" style="color:#C83E2B">Made For The Neighborhood</div>
+            <h2>THE MENU.<br>THE GOOD STUFF.</h2>
+          </div>
+
+          <p>
+            From a quick slice to a pie worth sharing,
+            make Hot Slices your next stop for a satisfying bite.
+          </p>
+        </div>
+
+        <div class="menu-grid">
+
+          <article class="menu-item">
+            <div>
+              <h3>Classic Cheese Slice</h3>
+              <p>Golden crust, rich tomato sauce and melted mozzarella.</p>
+            </div>
+            <div class="price">$3.50</div>
+          </article>
+
+          <article class="menu-item">
+            <div>
+              <h3>Pepperoni Slice</h3>
+              <p>Classic cheese pizza topped with savory pepperoni.</p>
+            </div>
+            <div class="price">$4.50</div>
+          </article>
+
+          <article class="menu-item">
+            <div>
+              <h3>Classic Cheese Pie</h3>
+              <p>A whole New York-style pizza with cheese and tomato sauce.</p>
+            </div>
+            <div class="price">$24.95</div>
+          </article>
+
+          <article class="menu-item">
+            <div>
+              <h3>Pepperoni Pie</h3>
+              <p>A full pie topped with mozzarella and pepperoni.</p>
+            </div>
+            <div class="price">$29.95</div>
+          </article>
+
+          <article class="menu-item">
+            <div>
+              <h3>Buffalo Wings · 8 Pieces</h3>
+              <p>Flavorful wings with your choice of sauce.</p>
+            </div>
+            <div class="price">$12.95</div>
+          </article>
+
+          <article class="menu-item">
+            <div>
+              <h3>Buffalo Wings · 12 Pieces</h3>
+              <p>A bigger portion for sharing with friends.</p>
+            </div>
+            <div class="price">$17.95</div>
+          </article>
+
+          <article class="menu-item">
+            <div>
+              <h3>Garlic Knots</h3>
+              <p>Freshly baked dough knots with garlic seasoning.</p>
+            </div>
+            <div class="price">$6.95</div>
+          </article>
+
+          <article class="menu-item">
+            <div>
+              <h3>French Fries</h3>
+              <p>Crispy golden fries, perfect alongside your slice.</p>
+            </div>
+            <div class="price">$5.95</div>
+          </article>
+
+          <article class="menu-item">
+            <div>
+              <h3>Pizza &amp; Drink Combo</h3>
+              <p>A classic cheese slice served with a cold drink.</p>
+            </div>
+            <div class="price">$6.50</div>
+          </article>
+
+          <article class="menu-item">
+            <div>
+              <h3>Bottled Soda</h3>
+              <p>A refreshing drink to complete your meal.</p>
+            </div>
+            <div class="price">$2.50</div>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- HIGHLIGHTS -->
+
+    <section class="highlights" id="about">
+      <div class="container">
+
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow" style="color:#C83E2B">Why Hot Slices</div>
+            <h2>YOUR LOCAL PIZZA STOP.</h2>
+          </div>
+        </div>
+
+        <div class="highlights-grid">
+
+          <div class="highlight-card">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 7v5l3 2"/>
+            </svg>
+            <h3>ALL DAY</h3>
+            <p>Stop by throughout the day for your neighborhood pizza fix.</p>
+          </div>
+
+          <div class="highlight-card">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+              <circle cx="12" cy="10" r="2"/>
+            </svg>
+            <h3>LOCAL SPOT</h3>
+            <p>Right on St. Nicholas Avenue in Washington Heights.</p>
+          </div>
+
+          <div class="highlight-card">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h10"/>
+              <circle cx="18" cy="17" r="3"/>
+            </svg>
+            <h3>MORE TO CHOOSE</h3>
+            <p>Pizza, wings, sides and drinks all in one neighborhood stop.</p>
+          </div>
+
+          <div class="highlight-card">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <path d="M3 12h18M12 3v18"/>
+              <circle cx="12" cy="12" r="9"/>
+            </svg>
+            <h3>MADE TO SHARE</h3>
+            <p>Grab a slice for yourself or bring home a pie for everyone.</p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+
+    <section class="callout">
+      <div class="container callout-inner">
+
+        <div>
+          <h2>YOUR NEXT SLICE IS WAITING.</h2>
+          <p>Call Hot Slices Pizza or stop by on St. Nicholas Avenue.</p>
+        </div>
+
+        <a class="btn" href="tel:+19179652109" aria-label="Call Hot Slices Pizza at 917-965-2109">
+          Call Hot Slices Pizza
+        </a>
+
+      </div>
+    </section>
+
+    <!-- LOCATION -->
+
+    <section class="section" id="location">
+      <div class="container location-grid">
+
+        <div class="location-copy">
+
+          <div class="eyebrow" style="color:#C83E2B">Find Your Way Here</div>
+
+          <h2>FIND US IN<br>WASHINGTON<br>HEIGHTS.</h2>
+
+          <p>
+            Located on St. Nicholas Avenue in New York City.
+            Come by, grab your favorite pizza and make us part
+            of your neighborhood routine.
+          </p>
+
+          <a
+            class="btn"
+            href="https://www.google.com/maps/search/?api=1&query=Hot+Slices+Pizza+1395+St+Nicholas+Avenue+New+York+NY+10033"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Get directions to Hot Slices Pizza on Google Maps">
+            Get Directions
+          </a>
+
+        </div>
+
+        <div class="location-card">
+
+          <h3>COME ON IN.</h3>
+
+          <div class="info-row">
+            <div class="info-label">Address</div>
+            <div class="info-value">
+              1395 St. Nicholas Avenue<br>
+              New York, NY 10033
+            </div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-label">Phone</div>
+            <div class="info-value">
+              <a href="tel:+19179652109" aria-label="Call Hot Slices Pizza at 917-965-2109">(917) 965-2109</a>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-label">Hours</div>
+            <div class="info-value">Open Daily · 10 AM – 11 PM</div>
+          </div>
+
+          <a
+            class="btn"
+            href="https://www.google.com/maps/search/?api=1&query=Hot+Slices+Pizza+1395+St+Nicholas+Avenue+New+York+NY+10033"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open Hot Slices Pizza in Google Maps">
+            Open in Google Maps
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer class="footer">
+    <div class="container footer-inner">
+
+      <div>
+        <a class="brand" href="#home" aria-label="Back to top of Hot Slices Pizza">
+          <div class="brand-mark">HS</div>
+          <div>
+            <div class="brand-name">Hot Slices Pizza</div>
+            <div class="brand-tagline" style="color:#aaa">Uptown's Neighborhood Pizza Spot</div>
+          </div>
+        </a>
+
+        <p>1395 St. Nicholas Avenue, New York, NY 10033</p>
+      </div>
+
+      <div class="footer-right">
+        <p>Call <a href="tel:+19179652109" aria-label="Call Hot Slices Pizza at 917-965-2109">(917) 965-2109</a></p>
+        <p>© 2026 Hot Slices Pizza. All rights reserved.</p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- MOBILE CALL BUTTON -->
+
+  <a class="mobile-call" href="tel:+19179652109" aria-label="Call Hot Slices Pizza">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 5.2 2 2 0 0 1 5.1 3h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L9 11a16 16 0 0 0 4 4l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/>
+    </svg>
+  </a>
+
+  <!-- OWNER CHECKOUT BAR -->
+
+  <div class="owner-bar" id="ownerBar">
+    <div class="owner-inner">
+
+      <div class="owner-copy">
+        <strong>Preview built for HOT SLICES PIZZA</strong>
+        <br>
+        Ready to launch on your own .com domain within 24 hours
+      </div>
+
+      <a
+        class="owner-cta disabled"
+        id="ownerCheckout"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-disabled="true"
+        aria-label="Claim and launch site for $499.99 (requires Stripe payment link)">
+        Claim &amp; Launch Site – $499.99 →
+      </a>
+
+    </div>
+
+    <button
+      class="owner-close"
+      id="closeOwnerBar"
+      type="button"
+      aria-label="Dismiss owner checkout bar">
+      ×
+    </button>
+  </div>
+
+  <script>
+    /*
+      OWNER CONFIGURATION
+
+      Paste the actual Stripe Payment Link below.
+      Example format:
+      https://buy.stripe.com/your_actual_payment_link
+
+      The checkout CTA remains inactive until a real
+      payment link is configured.
+    */
+
+    const STRIPE_PAYMENT_LINK = "";
+
+    const checkout = document.getElementById("ownerCheckout");
+
+    function isValidStripeLink(url) {
+      if (!url || !url.startsWith("https://buy.stripe.com/")) return false;
+      const slug = url.slice("https://buy.stripe.com/".length).trim();
+      return slug.length > 0 && !slug.includes("your_actual_payment_link");
+    }
+
+    if (isValidStripeLink(STRIPE_PAYMENT_LINK)) {
+      checkout.href = STRIPE_PAYMENT_LINK.trim();
+      checkout.classList.remove("disabled");
+      checkout.removeAttribute("aria-disabled");
+    } else {
+      checkout.setAttribute("href", "#");
+      checkout.classList.add("disabled");
+      checkout.setAttribute("aria-disabled", "true");
+    }
+
+    checkout.addEventListener("click", function(event) {
+      if (checkout.getAttribute("aria-disabled") === "true" || !isValidStripeLink(checkout.href)) {
+        event.preventDefault();
+        alert("Configure a valid https://buy.stripe.com/... payment link before sharing this checkout.");
+      }
+    });
+
+    document.getElementById("closeOwnerBar").addEventListener("click", function() {
+      document.getElementById("ownerBar").remove();
+      document.body.style.paddingBottom = "0";
+    });
+  </script>
+
+</body>
+</html>
